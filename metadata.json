@@ -1,0 +1,6 @@
+{
+  "name": "Y-BOCS Assessment",
+  "description": "An interactive clinical-grade implementation of the Yale-Brown Obsessive-Compulsive Scale (Y-BOCS), providing symptom checklists, severity profiling, and analytical progress reports.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
