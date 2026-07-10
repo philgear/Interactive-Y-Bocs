@@ -4,6 +4,8 @@ import { symptomItems, severityQuestions, getSeverityCategory } from "./data";
 import SymptomChecklist from "./components/SymptomChecklist";
 import SeverityScale from "./components/SeverityScale";
 import AssessmentReport from "./components/AssessmentReport";
+import ZamecznikCanvas from "./components/ZamecznikCanvas";
+import { ClinicalEducationHub } from "./components/ClinicalEducationHub";
 import { motion, AnimatePresence } from "motion/react";
 import { 
   ShieldAlert, 
@@ -21,7 +23,9 @@ import {
   Trash2,
   Stethoscope,
   Sun,
-  Moon
+  Moon,
+  Download,
+  Upload
 } from "lucide-react";
 
 export default function App() {
@@ -180,6 +184,57 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
+  const handleExportHistory = () => {
+    try {
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(pastAssessments, null, 2));
+      const downloadAnchor = document.createElement("a");
+      downloadAnchor.setAttribute("href", dataStr);
+      downloadAnchor.setAttribute("download", `ybocs_clinical_records_${new Date().toISOString().slice(0, 10)}.json`);
+      document.body.appendChild(downloadAnchor);
+      downloadAnchor.click();
+      downloadAnchor.remove();
+    } catch (e) {
+      console.error("Failed to export history:", e);
+      alert("Failed to export clinical records.");
+    }
+  };
+
+  const handleImportHistory = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const fileReader = new FileReader();
+    if (e.target.files && e.target.files[0]) {
+      fileReader.readAsText(e.target.files[0], "UTF-8");
+      fileReader.onload = (event) => {
+        try {
+          const imported = JSON.parse(event.target?.result as string);
+          if (Array.isArray(imported)) {
+            const isValid = imported.every(item => item && item.id && item.patientInfo && typeof item.totalScore === "number");
+            if (isValid) {
+              setPastAssessments(prev => {
+                const merged = [...imported];
+                prev.forEach(item => {
+                  if (!merged.some(m => m.id === item.id)) {
+                    merged.push(item);
+                  }
+                });
+                merged.sort((a, b) => new Date(b.dateCreated).getTime() - new Date(a.dateCreated).getTime());
+                localStorage.setItem("ybocs_history", JSON.stringify(merged));
+                return merged;
+              });
+              alert(`Successfully imported ${imported.length} assessment record(s).`);
+            } else {
+              alert("Invalid clinical record format.");
+            }
+          } else {
+            alert("Record file should be a valid list of assessments.");
+          }
+        } catch (err) {
+          console.error(err);
+          alert("Failed to parse JSON file.");
+        }
+      };
+    }
+  };
+
   const startNewAssessment = (e: React.FormEvent) => {
     e.preventDefault();
     setStep("checklist");
@@ -214,7 +269,7 @@ export default function App() {
               }`}>
                 Yale-Brown Obsessive-Compulsive Scale
               </h1>
-              <span className="text-[10px] md:text-xs text-stone-400 dark:text-stone-500 block uppercase font-mono tracking-wider leading-none mt-0.5">
+              <span className="text-[10px] md:text-xs text-stone-600 dark:text-stone-400 block uppercase font-mono tracking-wider leading-none mt-0.5">
                 Clinical Companion Tool
               </span>
             </div>
@@ -241,20 +296,6 @@ export default function App() {
                 </>
               )}
             </button>
-
-            {step !== "welcome" && (
-              <button
-                type="button"
-                onClick={handleRestart}
-                className={`text-[11px] font-bold uppercase tracking-wider px-2.5 py-1.5 rounded-lg border transition-all ${
-                  calmMode
-                    ? "text-stone-500 border-stone-200 hover:bg-stone-100/50 hover:text-stone-800 dark:border-stone-800 dark:hover:bg-stone-900/50"
-                    : "text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 border-slate-200 dark:border-slate-800 hover:bg-slate-50"
-                }`}
-              >
-                Restart
-              </button>
-            )}
           </div>
         </div>
       </header>
@@ -356,7 +397,7 @@ export default function App() {
                       }`}>
                         OBS
                       </div>
-                      <h4 className={`font-bold mt-2 ${calmMode ? "text-stone-900 dark:text-stone-100" : "text-slate-800 dark:text-white"}`}>Obsessions</h4>
+                      <h3 className={`font-bold mt-2 ${calmMode ? "text-stone-900 dark:text-stone-100" : "text-slate-800 dark:text-white"}`}>Obsessions</h3>
                       <p className="text-xs text-stone-500 dark:text-stone-400 leading-relaxed mt-1">
                         Unwelcomed, distressing thoughts, mental images, or impulses that repeatedly enter your mind against your will. They generate intense discomfort and don't fit your true values or character.
                       </p>
@@ -375,7 +416,7 @@ export default function App() {
                       }`}>
                         COM
                       </div>
-                      <h4 className={`font-bold mt-2 ${calmMode ? "text-stone-900 dark:text-stone-100" : "text-slate-800 dark:text-white"}`}>Compulsions</h4>
+                      <h3 className={`font-bold mt-2 ${calmMode ? "text-stone-900 dark:text-stone-100" : "text-slate-800 dark:text-white"}`}>Compulsions</h3>
                       <p className="text-xs text-stone-500 dark:text-stone-400 leading-relaxed mt-1">
                         Behaviors or mental acts you feel strongly driven to perform to reduce the anxiety triggered by obsessions. Doing them provides temporary relief but soon fuels the cycle again.
                       </p>
@@ -397,14 +438,52 @@ export default function App() {
                     </div>
                   </div>
 
+                  {/* Clinical Education Hub */}
+                  <ClinicalEducationHub calmMode={calmMode} />
+
                   {/* Past Assessments History */}
-                  {pastAssessments.length > 0 && (
-                    <div className="space-y-3 pt-4">
+                  <div className="space-y-3 pt-4">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-stone-200 dark:border-stone-800 pb-2">
                       <div className="flex items-center gap-2 text-stone-600 dark:text-stone-400">
                         <History className="w-4 h-4" />
-                        <h4 className="text-xs font-mono uppercase tracking-wider font-bold">Your Assessment Checkpoints</h4>
+                        <h3 className="text-xs font-mono uppercase tracking-wider font-bold">Your Assessment Checkpoints</h3>
                       </div>
+                      
+                      <div className="flex items-center gap-1.5 self-end sm:self-auto">
+                        <button
+                          type="button"
+                          onClick={handleExportHistory}
+                          disabled={pastAssessments.length === 0}
+                          className={`flex items-center gap-1 px-2 py-1 rounded text-[10px] font-mono uppercase tracking-wider border transition-colors ${
+                            pastAssessments.length === 0
+                              ? "opacity-40 cursor-not-allowed border-stone-200 text-stone-400 dark:border-stone-800"
+                              : "border-stone-250 text-stone-600 bg-stone-50 hover:bg-stone-100 dark:border-stone-700 dark:text-stone-400 dark:bg-stone-900/40 dark:hover:bg-stone-800 cursor-pointer"
+                          }`}
+                          title="Export all saved clinical records as a backup JSON file"
+                        >
+                          <Download className="w-3 h-3" />
+                          Export
+                        </button>
+                        
+                        <label
+                          htmlFor="import-records-input"
+                          className="flex items-center gap-1 px-2 py-1 rounded text-[10px] font-mono uppercase tracking-wider border border-stone-250 text-stone-600 bg-stone-50 hover:bg-stone-100 dark:border-stone-700 dark:text-stone-400 dark:bg-stone-900/40 dark:hover:bg-stone-800 cursor-pointer transition-colors"
+                          title="Import clinical record JSON files"
+                        >
+                          <Upload className="w-3 h-3" />
+                          Import
+                        </label>
+                        <input
+                          type="file"
+                          id="import-records-input"
+                          className="hidden"
+                          accept=".json"
+                          onChange={handleImportHistory}
+                        />
+                      </div>
+                    </div>
 
+                    {pastAssessments.length > 0 ? (
                       <div className="grid grid-cols-1 gap-2.5 max-h-60 overflow-y-auto pr-1">
                         {pastAssessments.map((item) => {
                           const severityInfo = getSeverityCategory(item.totalScore);
@@ -459,91 +538,98 @@ export default function App() {
                           );
                         })}
                       </div>
-                    </div>
-                  )}
+                    ) : (
+                      <div className="rounded-xl border border-dashed border-stone-200 dark:border-stone-800/80 p-6 text-center text-stone-500 dark:text-stone-400 text-xs">
+                        No past clinical checkpoints recorded on this browser yet. If you have an exported clinical records backup file (.json), click Import above to restore it.
+                      </div>
+                    )}
+                  </div>
                 </div>
 
                 {/* Right side: Patient Form & Launcher */}
-                <div className={`rounded-xl p-6 transition-colors h-fit space-y-6 ${
-                  calmMode
-                    ? "bg-white dark:bg-stone-900/20 border border-stone-200 dark:border-stone-800"
-                    : "bg-white dark:bg-slate-900 border border-slate-150 dark:border-slate-850 shadow-sm"
-                }`}>
-                  <div>
-                    <h3 className={`text-base font-bold transition-colors ${calmMode ? "text-stone-900 dark:text-stone-100" : "text-slate-900 dark:text-white"}`}>
-                      Start Assessment
-                    </h3>
-                    <p className="text-xs text-stone-400 dark:text-stone-500 mt-1">
-                      Enter basic credentials to initiate your evaluation. We support pseudonyms for complete confidentiality.
-                    </p>
-                  </div>
-
-                  <form onSubmit={startNewAssessment} className="space-y-4">
-                    <div className="space-y-1.5">
-                      <label className="text-[10px] font-bold text-stone-400 uppercase tracking-wider block font-mono">
-                        Patient Name / Identifier
-                      </label>
-                      <div className="relative">
-                        <User className="absolute left-3 top-2.5 h-4 w-4 text-stone-400" />
-                        <input
-                          type="text"
-                          placeholder="e.g. Patient Alpha / Anon"
-                          required
-                          value={patientName}
-                          onChange={(e) => setPatientName(e.target.value)}
-                          className={`w-full pl-9 pr-4 py-2 bg-transparent border rounded-lg focus:outline-none text-xs transition-colors ${
-                            calmMode
-                              ? "border-stone-200 focus:border-stone-400 dark:border-stone-800 dark:focus:border-stone-600"
-                              : "border-slate-200 focus:ring-2 focus:ring-blue-500/25 dark:border-slate-850"
-                          }`}
-                        />
-                      </div>
-                    </div>
-
-                    <div className="space-y-1.5">
-                      <label className="text-[10px] font-bold text-stone-400 uppercase tracking-wider block font-mono">
-                        Date of Birth (Optional)
-                      </label>
-                      <div className="relative">
-                        <Calendar className="absolute left-3 top-2.5 h-4 w-4 text-stone-400" />
-                        <input
-                          type="text"
-                          placeholder="MM/DD/YYYY"
-                          value={patientDob}
-                          onChange={(e) => setPatientDob(e.target.value)}
-                          className={`w-full pl-9 pr-4 py-2 bg-transparent border rounded-lg focus:outline-none text-xs transition-colors ${
-                            calmMode
-                              ? "border-stone-200 focus:border-stone-400 dark:border-stone-800 dark:focus:border-stone-600"
-                              : "border-slate-200 focus:ring-2 focus:ring-blue-500/25 dark:border-slate-850"
-                          }`}
-                        />
-                      </div>
-                    </div>
-
-                    <button
-                      type="submit"
-                      id="btn-start-evaluation"
-                      className={`w-full py-3 rounded-lg text-xs font-mono uppercase tracking-widest font-black flex items-center justify-center gap-2 transition-all ${
-                        calmMode
-                          ? "bg-stone-800 hover:bg-stone-900 text-white dark:bg-stone-100 dark:hover:bg-white dark:text-stone-950 border border-stone-300 dark:border-stone-700"
-                          : "bg-blue-600 hover:bg-blue-700 text-white shadow-md shadow-blue-500/10 hover:scale-[1.01]"
-                      }`}
-                    >
-                      Begin Assessment
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </button>
-                  </form>
-
-                  <div className={`border-t pt-4 text-[11px] space-y-2 transition-colors ${
-                    calmMode ? "border-stone-100 dark:border-stone-800 text-stone-400" : "border-slate-100 dark:border-slate-850 text-slate-400 dark:text-slate-500"
+                <div className="space-y-6 h-fit">
+                  <div className={`rounded-xl p-6 transition-colors space-y-6 ${
+                    calmMode
+                      ? "bg-white dark:bg-stone-900/20 border border-stone-200 dark:border-stone-800"
+                      : "bg-white dark:bg-slate-900 border border-slate-150 dark:border-slate-850 shadow-sm"
                   }`}>
-                    <span className="font-bold block font-mono uppercase tracking-tight text-[10px]">Assessed Dimensions include:</span>
-                    <ul className="list-disc pl-4 space-y-1 font-mono text-[10px]">
-                      <li>Symptom Checklist (58 entries)</li>
-                      <li>Distress and Control severity profiles</li>
-                      <li>Clinical Insight evaluations</li>
-                    </ul>
+                    <div>
+                      <h3 className={`text-base font-bold transition-colors ${calmMode ? "text-stone-900 dark:text-stone-100" : "text-slate-900 dark:text-white"}`}>
+                        Start Assessment
+                      </h3>
+                      <p className="text-xs text-stone-600 dark:text-stone-400 mt-1">
+                        Enter basic credentials to initiate your evaluation. We support pseudonyms for complete confidentiality.
+                      </p>
+                    </div>
+
+                    <form onSubmit={startNewAssessment} className="space-y-4">
+                      <div className="space-y-1.5">
+                        <label className="text-[10px] font-bold text-stone-600 dark:text-stone-400 uppercase tracking-wider block font-mono">
+                          Patient Name / Identifier
+                        </label>
+                        <div className="relative">
+                          <User className="absolute left-3 top-2.5 h-4 w-4 text-stone-400" />
+                          <input
+                            type="text"
+                            placeholder="e.g. Patient Alpha / Anon"
+                            required
+                            value={patientName}
+                            onChange={(e) => setPatientName(e.target.value)}
+                            className={`w-full pl-9 pr-4 py-2 bg-transparent border rounded-lg focus:outline-none text-xs transition-colors ${
+                              calmMode
+                                ? "border-stone-200 focus:border-stone-400 dark:border-stone-800 dark:focus:border-stone-600"
+                                : "border-slate-200 focus:ring-2 focus:ring-blue-500/25 dark:border-slate-850"
+                            }`}
+                          />
+                        </div>
+                      </div>
+
+                      <div className="space-y-1.5">
+                        <label className="text-[10px] font-bold text-stone-600 dark:text-stone-400 uppercase tracking-wider block font-mono">
+                          Date of Birth (Optional)
+                        </label>
+                        <div className="relative">
+                          <Calendar className="absolute left-3 top-2.5 h-4 w-4 text-stone-400" />
+                          <input
+                            type="text"
+                            placeholder="MM/DD/YYYY"
+                            value={patientDob}
+                            onChange={(e) => setPatientDob(e.target.value)}
+                            className={`w-full pl-9 pr-4 py-2 bg-transparent border rounded-lg focus:outline-none text-xs transition-colors ${
+                              calmMode
+                                ? "border-stone-200 focus:border-stone-400 dark:border-stone-800 dark:focus:border-stone-600"
+                                : "border-slate-200 focus:ring-2 focus:ring-blue-500/25 dark:border-slate-850"
+                            }`}
+                          />
+                        </div>
+                      </div>
+
+                      <button
+                        type="submit"
+                        id="btn-start-evaluation"
+                        className={`w-full py-3 rounded-lg text-xs font-mono uppercase tracking-widest font-black flex items-center justify-center gap-2 transition-all ${
+                          calmMode
+                            ? "bg-stone-800 hover:bg-stone-900 text-white dark:bg-stone-100 dark:hover:bg-white dark:text-stone-950 border border-stone-300 dark:border-stone-700"
+                            : "bg-blue-600 hover:bg-blue-700 text-white shadow-md shadow-blue-500/10 hover:scale-[1.01]"
+                        }`}
+                      >
+                        Begin Assessment
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </button>
+                    </form>
+
+                    <div className={`border-t pt-4 text-[11px] space-y-2 transition-colors ${
+                      calmMode ? "border-stone-100 dark:border-stone-800 text-stone-600 dark:text-stone-400" : "border-slate-100 dark:border-slate-850 text-slate-400 dark:text-slate-500"
+                    }`}>
+                      <span className="font-bold block font-mono uppercase tracking-tight text-[10px]">Assessed Dimensions include:</span>
+                      <ul className="list-disc pl-4 space-y-1 font-mono text-[10px]">
+                        <li>Symptom Checklist (58 entries)</li>
+                        <li>Distress and Control severity profiles</li>
+                        <li>Clinical Insight evaluations</li>
+                      </ul>
+                    </div>
                   </div>
+                  <ZamecznikCanvas calmMode={calmMode} />
                 </div>
               </motion.div>
             )}
@@ -611,7 +697,7 @@ export default function App() {
       </main>
 
       {/* Elegant minimalist Footer styled with consistent Calm Theme */}
-      <footer className="py-6 border-t border-stone-200 dark:border-stone-800/80 px-4 mt-auto text-center text-xs text-stone-400 dark:text-stone-500 bg-[#faf9f6]/90 dark:bg-[#141413]/90 print:hidden">
+      <footer className="py-6 border-t border-stone-200 dark:border-stone-800/80 px-4 mt-auto text-center text-xs text-stone-600 dark:text-stone-400 bg-[#faf9f6]/90 dark:bg-[#141413]/90 print:hidden">
         <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
           <span>
             © 2026 Yale-Brown Obsessive-Compulsive Scale (Y-BOCS) Clinical Companion. All rights reserved.
@@ -621,14 +707,14 @@ export default function App() {
               href="https://pubmed.ncbi.nlm.nih.gov/2684084/"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-stone-400 dark:text-stone-500 hover:text-stone-600 dark:hover:text-stone-300 underline decoration-stone-200 dark:decoration-stone-800 transition-colors"
+              className="text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-200 underline decoration-stone-200 dark:decoration-stone-800 transition-colors"
             >
               Y-BOCS Validation Study (PubMed)
             </a>
             <span className="text-stone-300 dark:text-stone-800">•</span>
-            <span className="text-stone-400 dark:text-stone-500">Clinical-Grade Assessment</span>
+            <span className="text-stone-600 dark:text-stone-400">Clinical-Grade Assessment</span>
             <span className="text-stone-300 dark:text-stone-800">•</span>
-            <span className="text-stone-400 dark:text-stone-500">Secure Client Sandbox</span>
+            <span className="text-stone-600 dark:text-stone-400">Secure Client Sandbox</span>
           </div>
         </div>
       </footer>

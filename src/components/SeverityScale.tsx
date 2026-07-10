@@ -81,21 +81,21 @@ export default function SeverityScale({
             : "bg-zinc-50 dark:bg-zinc-900 border border-black dark:border-zinc-700 text-xs"
         }`}>
           <span className={`font-mono block mb-1 text-[10px] uppercase tracking-wider ${
-            calmMode ? "text-stone-400 dark:text-stone-500 font-bold" : "font-black text-black dark:text-white"
+            calmMode ? "text-stone-600 dark:text-stone-400 font-bold" : "font-black text-black dark:text-white"
           }`}>
             Target Obsession Focus:
           </span>
           <span className={`block font-bold ${calmMode ? "text-stone-800 dark:text-stone-100 font-semibold text-xs" : "text-black dark:text-white"}`}>
             #{selectedObsessionText.id}: {selectedObsessionText.text}
           </span>
-          <span className={`block mt-1 italic font-mono text-[11px] ${calmMode ? "text-stone-400 dark:text-stone-500" : "text-zinc-500 dark:text-zinc-400"}`}>
+          <span className={`block mt-1 italic font-mono text-[11px] ${calmMode ? "text-stone-600 dark:text-stone-400" : "text-zinc-500 dark:text-zinc-400"}`}>
             "{selectedObsessionText.examples}"
           </span>
         </div>
       ) : (
         <div className={`p-4 text-xs italic font-mono transition-colors ${
           calmMode
-            ? "bg-stone-50/20 dark:bg-stone-900/10 border border-stone-150 dark:border-stone-850 rounded-lg text-stone-400 dark:text-stone-500"
+            ? "bg-stone-50/20 dark:bg-stone-900/10 border border-stone-150 dark:border-stone-850 rounded-lg text-stone-600 dark:text-stone-400"
             : "bg-zinc-50 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 text-zinc-500"
         }`}>
           Rating based on general obsessive thoughts. (No specific obsession was pinned in Part 1)
@@ -109,21 +109,21 @@ export default function SeverityScale({
             : "bg-zinc-50 dark:bg-zinc-900 border border-black dark:border-zinc-700 text-xs"
         }`}>
           <span className={`font-mono block mb-1 text-[10px] uppercase tracking-wider ${
-            calmMode ? "text-stone-400 dark:text-stone-500 font-bold" : "font-black text-black dark:text-white"
+            calmMode ? "text-stone-600 dark:text-stone-400 font-bold" : "font-black text-black dark:text-white"
           }`}>
             Target Compulsion Focus:
           </span>
           <span className={`block font-bold ${calmMode ? "text-stone-800 dark:text-stone-100 font-semibold text-xs" : "text-black dark:text-white"}`}>
             #{selectedCompulsionText.id}: {selectedCompulsionText.text}
           </span>
-          <span className={`block mt-1 italic font-mono text-[11px] ${calmMode ? "text-stone-400 dark:text-stone-500" : "text-zinc-500 dark:text-zinc-400"}`}>
+          <span className={`block mt-1 italic font-mono text-[11px] ${calmMode ? "text-stone-600 dark:text-stone-400" : "text-zinc-500 dark:text-zinc-400"}`}>
             "{selectedCompulsionText.examples}"
           </span>
         </div>
       ) : (
         <div className={`p-4 text-xs italic font-mono transition-colors ${
           calmMode
-            ? "bg-stone-50/20 dark:bg-stone-900/10 border border-stone-150 dark:border-stone-850 rounded-lg text-stone-400 dark:text-stone-500"
+            ? "bg-stone-50/20 dark:bg-stone-900/10 border border-stone-150 dark:border-stone-850 rounded-lg text-stone-600 dark:text-stone-400"
             : "bg-zinc-50 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 text-zinc-500"
         }`}>
           Rating based on general compulsive rituals. (No specific compulsion was pinned in Part 1)
@@ -299,8 +299,8 @@ export default function SeverityScale({
                     </span>
                     <span className={`text-[11px] leading-relaxed block ${
                       isSelected 
-                        ? calmMode ? "text-stone-200 dark:text-stone-700" : "text-zinc-300 dark:text-zinc-700" 
-                        : "text-stone-400 dark:text-stone-500"
+                        ? calmMode ? "text-stone-200 dark:text-stone-750" : "text-zinc-300 dark:text-zinc-700" 
+                        : "text-stone-600 dark:text-stone-400"
                     }`}>
                       {option.desc}
                     </span>
@@ -354,7 +354,7 @@ export default function SeverityScale({
           : "border border-black dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900"
       }`}>
         <HelpCircle className={`w-4 h-4 shrink-0 mt-0.5 ${calmMode ? "text-stone-500 dark:text-stone-400" : "text-zinc-700 dark:text-zinc-300"}`} />
-        <p className={`text-[10px] font-mono leading-relaxed uppercase tracking-tight ${calmMode ? "text-stone-400 dark:text-stone-500" : "text-zinc-600 dark:text-zinc-400"}`}>
+        <p className={`text-[10px] font-mono leading-relaxed uppercase tracking-tight ${calmMode ? "text-stone-600 dark:text-stone-400" : "text-zinc-600 dark:text-zinc-400"}`}>
           Clinical Guidance: Ratings should reflect the average occurrence of symptoms over the previous week. Rate the overall severity based on your target obsession and compulsion selections.
         </p>
       </div>

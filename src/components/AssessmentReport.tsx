@@ -1,6 +1,7 @@
 import React, { useMemo } from "react";
 import { Assessment, SymptomItem } from "../types";
 import { symptomItems, getSeverityCategory, severityQuestions } from "../data";
+import ZamecznikCanvas from "./ZamecznikCanvas";
 import { motion } from "motion/react";
 import { 
   ResponsiveContainer, 
@@ -175,7 +176,7 @@ export default function AssessmentReport({
         }`}>
           {!calmMode && <div className="absolute top-0 right-0 w-32 h-32 bg-blue-50/40 dark:bg-blue-950/10 rounded-full blur-3xl -mr-10 -mt-10 pointer-events-none" />}
           
-          <span className={`text-xs uppercase tracking-widest block mb-4 font-bold ${calmMode ? "text-stone-400 dark:text-stone-500" : "text-slate-400 dark:text-slate-500"}`}>
+          <span className={`text-xs uppercase tracking-widest block mb-4 font-bold ${calmMode ? "text-stone-600 dark:text-stone-400" : "text-slate-400 dark:text-slate-500"}`}>
             Total Y-BOCS Score
           </span>
 
@@ -212,7 +213,7 @@ export default function AssessmentReport({
               <span className={`text-4xl font-black leading-none ${calmMode ? "text-stone-800 dark:text-stone-100 font-semibold" : "text-slate-800 dark:text-slate-100"}`}>
                 {assessment.totalScore}
               </span>
-              <span className={`text-xs font-semibold mt-1 ${calmMode ? "text-stone-400 dark:text-stone-500" : "text-slate-400 dark:text-slate-500"}`}>
+              <span className={`text-xs font-semibold mt-1 ${calmMode ? "text-stone-600 dark:text-stone-400" : "text-slate-400 dark:text-slate-500"}`}>
                 of 40 max
               </span>
             </div>
@@ -234,9 +235,9 @@ export default function AssessmentReport({
             : "bg-white dark:bg-slate-950 border border-slate-150 dark:border-slate-850 rounded-3xl"
         }`}>
           <div className="space-y-3">
-            <h4 className={`text-xs uppercase tracking-wider font-bold ${calmMode ? "text-stone-400 dark:text-stone-500" : "text-slate-400 dark:text-slate-500"}`}>
+            <h2 className={`text-xs uppercase tracking-wider font-bold ${calmMode ? "text-stone-600 dark:text-stone-400" : "text-slate-400 dark:text-slate-500"}`}>
               Diagnostic Severity Profile
-            </h4>
+            </h2>
             <p className={`text-sm md:text-base leading-relaxed ${calmMode ? "text-stone-600 dark:text-stone-300" : "text-slate-700 dark:text-slate-200"}`}>
               {severity.description}
             </p>
@@ -246,7 +247,7 @@ export default function AssessmentReport({
                 : "bg-slate-50 dark:bg-slate-900 border border-slate-150 dark:border-slate-850"
             }`}>
               <span className={`font-bold block ${calmMode ? "text-stone-700 dark:text-stone-350" : "text-slate-700 dark:text-slate-300"}`}>General Clinical Guidance:</span>
-              <p className={`leading-relaxed ${calmMode ? "text-stone-500 dark:text-stone-400" : "text-slate-500 dark:text-slate-400"}`}>
+              <p className={`leading-relaxed ${calmMode ? "text-stone-600 dark:text-stone-400" : "text-slate-500 dark:text-slate-400"}`}>
                 {assessment.totalScore <= 15 ? (
                   "Your score suggests mild OCD symptoms. Continued self-monitoring, mindfulness tools, and stress-reduction routines can be highly effective."
                 ) : assessment.totalScore <= 23 ? (
@@ -260,14 +261,14 @@ export default function AssessmentReport({
 
           <div className={`grid grid-cols-2 gap-4 mt-6 pt-4 border-t transition-colors ${calmMode ? "border-stone-150 dark:border-stone-800" : "border-slate-100 dark:border-slate-850"}`}>
             <div>
-              <span className={`text-[10px] uppercase font-bold block ${calmMode ? "text-stone-400 dark:text-stone-500" : "text-slate-400"}`}>Obsessions Subscore</span>
+              <span className={`text-[10px] uppercase font-bold block ${calmMode ? "text-stone-600 dark:text-stone-400" : "text-slate-400"}`}>Obsessions Subscore</span>
               <div className="flex items-baseline gap-1 mt-0.5">
                 <span className={`text-xl font-extrabold ${calmMode ? "text-stone-700 dark:text-stone-300 font-bold" : "text-blue-600 dark:text-blue-400"}`}>{assessment.obsessionSubtotal}</span>
                 <span className={`text-xs ${calmMode ? "text-stone-400 dark:text-stone-600" : "text-slate-400"}`}>/ 20</span>
               </div>
             </div>
             <div>
-              <span className={`text-[10px] uppercase font-bold block ${calmMode ? "text-stone-400 dark:text-stone-500" : "text-slate-400"}`}>Compulsions Subscore</span>
+              <span className={`text-[10px] uppercase font-bold block ${calmMode ? "text-stone-600 dark:text-stone-400" : "text-slate-400"}`}>Compulsions Subscore</span>
               <div className="flex items-baseline gap-1 mt-0.5">
                 <span className={`text-xl font-extrabold ${calmMode ? "text-stone-600 dark:text-stone-400 font-bold" : "text-emerald-600 dark:text-emerald-400"}`}>{assessment.compulsiveSubtotal}</span>
                 <span className={`text-xs ${calmMode ? "text-stone-400 dark:text-stone-600" : "text-slate-400"}`}>/ 20</span>
@@ -286,7 +287,7 @@ export default function AssessmentReport({
             : "bg-white dark:bg-slate-950 border border-slate-150 dark:border-slate-850 rounded-2xl"
         }`}>
           <div className={`flex items-center gap-2 text-xs font-bold transition-colors ${
-            calmMode ? "text-stone-500 dark:text-stone-400" : "text-blue-600 dark:text-blue-400"
+            calmMode ? "text-stone-600 dark:text-stone-400" : "text-blue-600 dark:text-blue-400"
           }`}>
             <Brain className="w-4 h-4" />
             <span>PRIMARY DISTRESSING OBSESSION</span>
@@ -294,22 +295,22 @@ export default function AssessmentReport({
 
           {upsettingObsession ? (
             <div className="space-y-2">
-              <h5 className={`text-sm font-bold leading-snug transition-colors ${
+              <h3 className={`text-sm font-bold leading-snug transition-colors ${
                 calmMode ? "text-stone-800 dark:text-stone-100 font-semibold" : "text-slate-800 dark:text-slate-100"
               }`}>
                 #{upsettingObsession.id}: {upsettingObsession.text}
-              </h5>
-              <p className={`text-xs leading-relaxed italic transition-colors ${calmMode ? "text-stone-500 dark:text-stone-400" : "text-slate-500 dark:text-slate-400"}`}>
+              </h3>
+              <p className={`text-xs leading-relaxed italic transition-colors ${calmMode ? "text-stone-600 dark:text-stone-400" : "text-slate-500 dark:text-slate-400"}`}>
                 <strong>Examples:</strong> {upsettingObsession.examples}
               </p>
             </div>
           ) : (
-            <p className="text-xs text-stone-400 italic">No specific upsetting obsession selected in Part 1.</p>
+            <p className="text-xs text-stone-600 dark:text-stone-400 italic">No specific upsetting obsession selected in Part 1.</p>
           )}
 
           <div className={`rounded-xl p-3 text-[11px] space-y-1.5 mt-2 transition-colors ${
             calmMode
-              ? "bg-stone-50/50 dark:bg-stone-900/40 border border-stone-150 dark:border-stone-800/80 text-stone-500 dark:text-stone-400"
+              ? "bg-stone-50/50 dark:bg-stone-900/40 border border-stone-150 dark:border-stone-800/80 text-stone-600 dark:text-stone-400"
               : "bg-slate-50 dark:bg-slate-900 text-slate-500"
           }`}>
             <span className={`font-bold block ${calmMode ? "text-stone-600 dark:text-stone-300" : "text-slate-600 dark:text-slate-400"}`}>Dimension severity ratings:</span>
@@ -330,7 +331,7 @@ export default function AssessmentReport({
             : "bg-white dark:bg-slate-950 border border-slate-150 dark:border-slate-850 rounded-2xl"
         }`}>
           <div className={`flex items-center gap-2 text-xs font-bold transition-colors ${
-            calmMode ? "text-stone-500 dark:text-stone-400" : "text-emerald-600 dark:text-emerald-400"
+            calmMode ? "text-stone-600 dark:text-stone-400" : "text-emerald-600 dark:text-emerald-400"
           }`}>
             <Activity className="w-4 h-4" />
             <span>PRIMARY DISTRESSING COMPULSION</span>
@@ -338,22 +339,22 @@ export default function AssessmentReport({
 
           {upsettingCompulsion ? (
             <div className="space-y-2">
-              <h5 className={`text-sm font-bold leading-snug transition-colors ${
+              <h3 className={`text-sm font-bold leading-snug transition-colors ${
                 calmMode ? "text-stone-800 dark:text-stone-100 font-semibold" : "text-slate-800 dark:text-slate-100"
               }`}>
                 #{upsettingCompulsion.id}: {upsettingCompulsion.text}
-              </h5>
-              <p className={`text-xs leading-relaxed italic transition-colors ${calmMode ? "text-stone-500 dark:text-stone-400" : "text-slate-500 dark:text-slate-400"}`}>
+              </h3>
+              <p className={`text-xs leading-relaxed italic transition-colors ${calmMode ? "text-stone-600 dark:text-stone-400" : "text-slate-500 dark:text-slate-400"}`}>
                 <strong>Examples:</strong> {upsettingCompulsion.examples}
               </p>
             </div>
           ) : (
-            <p className="text-xs text-stone-400 italic">No specific upsetting compulsion selected in Part 1.</p>
+            <p className="text-xs text-stone-600 dark:text-stone-400 italic">No specific upsetting compulsion selected in Part 1.</p>
           )}
 
           <div className={`rounded-xl p-3 text-[11px] space-y-1.5 mt-2 transition-colors ${
             calmMode
-              ? "bg-stone-50/50 dark:bg-stone-900/40 border border-stone-150 dark:border-stone-800/80 text-stone-500 dark:text-stone-400"
+              ? "bg-stone-50/50 dark:bg-stone-900/40 border border-stone-150 dark:border-stone-800/80 text-stone-600 dark:text-stone-400"
               : "bg-slate-50 dark:bg-slate-900 text-slate-500"
           }`}>
             <span className={`font-bold block ${calmMode ? "text-stone-600 dark:text-stone-300" : "text-slate-600 dark:text-slate-400"}`}>Dimension severity ratings:</span>
@@ -375,10 +376,10 @@ export default function AssessmentReport({
           : "bg-white dark:bg-slate-950 border border-slate-150 dark:border-slate-850 rounded-3xl"
       }`}>
         <div>
-          <h4 className={`text-xs font-bold uppercase tracking-wider transition-colors ${calmMode ? "text-stone-400 dark:text-stone-500" : "text-slate-400 dark:text-slate-500"}`}>
+          <h2 className={`text-xs font-bold uppercase tracking-wider transition-colors ${calmMode ? "text-stone-600 dark:text-stone-400" : "text-slate-400 dark:text-slate-500"}`}>
             Dimensional Analysis Chart
-          </h4>
-          <p className={`text-xs mt-1 transition-colors ${calmMode ? "text-stone-500 dark:text-stone-400" : "text-slate-500 dark:text-slate-400"}`}>
+          </h2>
+          <p className={`text-xs mt-1 transition-colors ${calmMode ? "text-stone-600 dark:text-stone-400" : "text-slate-500 dark:text-slate-400"}`}>
             This metric cross-examines key OCD vectors. High ratings (3 or 4) on distress and time combined with low control are diagnostic indicators of higher clinical intensity.
           </p>
         </div>
@@ -424,17 +425,17 @@ export default function AssessmentReport({
             : "bg-white dark:bg-slate-950 border border-slate-150 dark:border-slate-850 rounded-2xl"
         }`}>
           <div className={`flex items-center gap-2 text-xs font-bold transition-colors ${
-            calmMode ? "text-stone-500 dark:text-stone-400" : "text-purple-600 dark:text-purple-400"
+            calmMode ? "text-stone-600 dark:text-stone-400" : "text-purple-600 dark:text-purple-400"
           }`}>
             <Eye className="w-4 h-4" />
             <span>CLINICAL INSIGHT LEVEL</span>
           </div>
 
           <div className="space-y-1.5">
-            <h5 className={`text-sm font-bold transition-colors ${calmMode ? "text-stone-800 dark:text-stone-100 font-semibold" : "text-slate-800 dark:text-slate-100"}`}>
+            <h3 className={`text-sm font-bold transition-colors ${calmMode ? "text-stone-800 dark:text-stone-100 font-semibold" : "text-slate-800 dark:text-slate-100"}`}>
               Score: {insightScore} / 4 ({insightDetails.level})
-            </h5>
-            <p className={`text-xs leading-relaxed transition-colors ${calmMode ? "text-stone-500 dark:text-stone-400" : "text-slate-500 dark:text-slate-400"}`}>
+            </h3>
+            <p className={`text-xs leading-relaxed transition-colors ${calmMode ? "text-stone-600 dark:text-stone-400" : "text-slate-500 dark:text-slate-400"}`}>
               {insightDetails.desc}
             </p>
           </div>
@@ -447,7 +448,7 @@ export default function AssessmentReport({
             : "bg-white dark:bg-slate-950 border border-slate-150 dark:border-slate-850 rounded-2xl"
         }`}>
           <div className={`flex items-center gap-2 text-xs font-bold transition-colors ${
-            calmMode ? "text-stone-500 dark:text-stone-400" : "text-blue-600 dark:text-blue-400"
+            calmMode ? "text-stone-600 dark:text-stone-400" : "text-blue-600 dark:text-blue-400"
           }`}>
             <CheckCircle2 className="w-4 h-4" />
             <span>ACTIVE CHECKS PROFILE</span>
@@ -476,7 +477,7 @@ export default function AssessmentReport({
             : "bg-white dark:bg-slate-950 border border-slate-150 dark:border-slate-850 rounded-2xl"
         }`}>
           <div className={`flex items-center gap-2 text-xs font-bold transition-colors ${
-            calmMode ? "text-stone-500 dark:text-stone-400" : "text-slate-500 dark:text-slate-400"
+            calmMode ? "text-stone-600 dark:text-stone-400" : "text-slate-500 dark:text-slate-400"
           }`}>
             <User className="w-4 h-4" />
             <span>PATIENT ASSIGNED INFO</span>
@@ -499,6 +500,11 @@ export default function AssessmentReport({
         </div>
       </div>
 
+      {/* Wojciech Zamecznik Therapeutic Calm Section */}
+      <div className="print:hidden">
+        <ZamecznikCanvas calmMode={calmMode} />
+      </div>
+
       {/* Timeline Comparison History (if available) */}
       {scoreHistoryData.length > 1 && (
         <div className={`p-6 shadow-sm space-y-4 print:break-inside-avoid transition-colors ${
@@ -507,12 +513,12 @@ export default function AssessmentReport({
             : "bg-white dark:bg-slate-950 border border-slate-150 dark:border-slate-850 rounded-3xl"
         }`}>
           <div className="flex items-center gap-2">
-            <TrendingUp className={`w-5 h-5 transition-colors ${calmMode ? "text-stone-500 dark:text-stone-400" : "text-blue-600 dark:text-blue-400"}`} />
+            <TrendingUp className={`w-5 h-5 transition-colors ${calmMode ? "text-stone-600 dark:text-stone-400" : "text-blue-600 dark:text-blue-400"}`} />
             <div>
-              <h4 className={`text-sm font-bold transition-colors ${calmMode ? "text-stone-800 dark:text-stone-100 font-semibold" : "text-slate-800 dark:text-slate-100"}`}>
+              <h2 className={`text-sm font-bold transition-colors ${calmMode ? "text-stone-800 dark:text-stone-100 font-semibold" : "text-slate-800 dark:text-slate-100"}`}>
                 Symptom Severity Progress Timeline
-              </h4>
-              <p className={`text-xs transition-colors ${calmMode ? "text-stone-500 dark:text-stone-400" : "text-slate-500 dark:text-slate-400"}`}>
+              </h2>
+              <p className={`text-xs transition-colors ${calmMode ? "text-stone-600 dark:text-stone-400" : "text-slate-500 dark:text-slate-400"}`}>
                 Compare your current Y-BOCS scores against previous clinical checkpoints to monitor clinical progress or ERP therapy response.
               </p>
             </div>

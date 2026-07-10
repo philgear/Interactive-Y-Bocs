@@ -150,7 +150,7 @@ export default function SymptomChecklist({
             </div>
 
             <div className={`pt-3 text-[10px] font-mono flex flex-wrap gap-x-6 gap-y-1 transition-colors ${
-              calmMode ? "border-t border-stone-100 dark:border-stone-800 text-stone-400" : "border-t border-black dark:border-zinc-700 text-zinc-600 dark:text-zinc-400"
+              calmMode ? "border-t border-stone-100 dark:border-stone-800 text-stone-600 dark:text-stone-400" : "border-t border-black dark:border-zinc-700 text-zinc-600 dark:text-zinc-400"
             }`}>
               <div>OBSESSIONS CHECKED: <strong className={calmMode ? "text-stone-700 dark:text-stone-300 font-semibold" : "text-black dark:text-white"}>{stats.obsPast} Past</strong> | <strong className={calmMode ? "text-stone-700 dark:text-stone-300 font-semibold" : "text-black dark:text-white"}>{stats.obsCurr} Current</strong></div>
               <div>COMPULSIONS CHECKED: <strong className={calmMode ? "text-stone-700 dark:text-stone-300 font-semibold" : "text-black dark:text-white"}>{stats.compPast} Past</strong> | <strong className={calmMode ? "text-stone-700 dark:text-stone-300 font-semibold" : "text-black dark:text-white"}>{stats.compCurr} Current</strong></div>
@@ -351,7 +351,7 @@ export default function SymptomChecklist({
                             }`}>
                               {item.text}
                             </h5>
-                            <p className="text-[11px] text-stone-400 dark:text-stone-500 leading-normal font-mono italic">
+                            <p className="text-[11px] text-stone-600 dark:text-stone-400 leading-normal font-mono italic">
                               {item.examples}
                             </p>
                           </div>
@@ -420,7 +420,7 @@ export default function SymptomChecklist({
 
               {currentlyExperiencedObsessions.length === 0 ? (
                 <div className={`p-4 border border-dashed text-center text-xs transition-colors ${
-                  calmMode ? "border-stone-200 dark:border-stone-800 text-stone-400 rounded-lg bg-stone-50/20" : "border-zinc-300 dark:border-zinc-700 text-zinc-500"
+                  calmMode ? "border-stone-200 dark:border-stone-800 text-stone-600 dark:text-stone-400 rounded-lg bg-stone-50/20" : "border-zinc-300 dark:border-zinc-700 text-zinc-500"
                 }`}>
                   No current obsessions checked in checklist. Select any below to evaluate:
                 </div>
@@ -444,7 +444,7 @@ export default function SymptomChecklist({
                       <span className="font-mono text-[10px] opacity-75">#{item.id}</span>
                       <div className="space-y-1">
                         <span className="block font-bold">{item.text}</span>
-                        <span className={`block text-[10px] italic leading-tight ${item.id === upsettingObsessionId ? "text-stone-300 dark:text-stone-600" : "text-stone-400 dark:text-stone-500"}`}>{item.examples}</span>
+                        <span className={`block text-[10px] italic leading-tight ${item.id === upsettingObsessionId ? "text-stone-300 dark:text-stone-600" : "text-stone-600 dark:text-stone-400"}`}>{item.examples}</span>
                       </div>
                     </button>
                   ))}
@@ -452,7 +452,7 @@ export default function SymptomChecklist({
               )}
 
               <div className="pt-2">
-                <label className="text-[10px] font-bold text-stone-400 dark:text-stone-500 block mb-1 uppercase tracking-wider">Select manually from all:</label>
+                <label className="text-[10px] font-bold text-stone-600 dark:text-stone-400 block mb-1 uppercase tracking-wider">Select manually from all:</label>
                 <select
                   value={upsettingObsessionId || ""}
                   onChange={(e) => onSelectUpsetting("obsession", e.target.value ? parseInt(e.target.value) : null)}
@@ -486,7 +486,7 @@ export default function SymptomChecklist({
 
               {currentlyExperiencedCompulsions.length === 0 ? (
                 <div className={`p-4 border border-dashed text-center text-xs transition-colors ${
-                  calmMode ? "border-stone-200 dark:border-stone-800 text-stone-400 rounded-lg bg-stone-50/20" : "border-zinc-300 dark:border-zinc-700 text-zinc-500"
+                  calmMode ? "border-stone-200 dark:border-stone-800 text-stone-600 dark:text-stone-400" : "border-zinc-300 dark:border-zinc-700 text-zinc-500"
                 }`}>
                   No current compulsions checked in checklist. Select any below to evaluate:
                 </div>
@@ -510,7 +510,7 @@ export default function SymptomChecklist({
                       <span className="font-mono text-[10px] opacity-75">#{item.id}</span>
                       <div className="space-y-1">
                         <span className="block font-bold">{item.text}</span>
-                        <span className={`block text-[10px] italic leading-tight ${item.id === upsettingCompulsionId ? "text-stone-300 dark:text-stone-600" : "text-stone-400 dark:text-stone-500"}`}>{item.examples}</span>
+                        <span className={`block text-[10px] italic leading-tight ${item.id === upsettingCompulsionId ? "text-stone-300 dark:text-stone-600" : "text-stone-600 dark:text-stone-400"}`}>{item.examples}</span>
                       </div>
                     </button>
                   ))}
@@ -518,7 +518,7 @@ export default function SymptomChecklist({
               )}
 
               <div className="pt-2">
-                <label className="text-[10px] font-bold text-stone-400 dark:text-stone-500 block mb-1 uppercase tracking-wider">Select manually from all:</label>
+                <label className="text-[10px] font-bold text-stone-600 dark:text-stone-400 block mb-1 uppercase tracking-wider">Select manually from all:</label>
                 <select
                   value={upsettingCompulsionId || ""}
                   onChange={(e) => onSelectUpsetting("compulsion", e.target.value ? parseInt(e.target.value) : null)}
