@@ -47,7 +47,6 @@ The final score determines the severity classification:
 
 ## 🛠️ Architecture & Tech Stack
 
-```
 /src
 ├── components
 │   ├── AssessmentReport.tsx   # Print-ready medical report & longitudinal chart
@@ -132,4 +131,3 @@ export interface Assessment {
 ## 📖 Citation & References
 
 * **Goodman, W. K., Price, L. H., Rasmussen, S. A., et al. (1989).** *The Yale-Brown Obsessive Compulsive Scale. I. Development, use, and reliability.* Archives of General Psychiatry, 46(11), 1006-1011. [PubMed ID: 2684084](https://pubmed.ncbi.nlm.nih.gov/2684084/)
-* **Goodman, W. K., Price, L. H., Rasmussen, S. A., et al. (1989).** *The Yale-Brown Obsessive Compulsive Scale. II. Validity.* Archives of General Psychiatry, 46(11), 1012-1016. [PubMed ID: 2510616](https://pubmed.ncbi.nlm.nih.gov/2510616/)
