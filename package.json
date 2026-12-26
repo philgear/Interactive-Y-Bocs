@@ -44,6 +44,7 @@
     "protobufjs": "^7.6.6",
     "qs": "^6.16.1",
     "baseline-browser-mapping": "^2.11.0",
+    "es-toolkit": "^1.53.1",
     "@babel/core": {
       "semver": "^6.3.2"
     },
